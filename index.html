@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffe4ec" />
+  <meta property="og:title" content="هدية ليكي يا أرنوب 🐰🎀" />
+  <meta property="og:description" content="افتحي اللينك واكتبي الباسوورد ✨" />
+  <title>كل سنة وانتي طيبة يا سما 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes paperUnfold {
+      0% { opacity: 0; transform: perspective(750px) rotateX(-65deg) scaleY(0.6); transform-origin: top center; }
+      100% { opacity: 1; transform: perspective(750px) rotateX(0deg) scaleY(1); transform-origin: top center; }
+    }
+    @keyframes eqBar {
+      0%, 100% { height: 6px; }
+      50% { height: 20px; }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Tajawal", "Segoe UI", system-ui, sans-serif;
+      background: linear-gradient(160deg, #fff5f7 0%, #ffe4ec 45%, #fff8fa 100%);
+      color: #4d2c3d;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+    }
+
+    .font-en { font-family: "Cormorant Garamond", Georgia, serif; }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 194, 212, 0.85);
+      box-shadow: 0 14px 36px rgba(219, 128, 158, 0.14);
+    }
+
+    .soft-pill {
+      background: linear-gradient(135deg, #ff9ebb 0%, #ff7aa2 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(255, 122, 162, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .soft-pill:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(255, 122, 162, 0.42); }
+    .soft-pill:active { transform: scale(0.97); }
+
+    .float-slow { animation: floatSlow 4.5s ease-in-out infinite; }
+    .twinkle { animation: twinkle 2.8s ease-in-out infinite; }
+    .pop-in { animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .paper-unfold { animation: paperUnfold 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .handwritten-paper {
+      font-family: "Aref Ruqaa", "Amiri", Georgia, serif;
+      background-color: #fffdf9;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 37px,
+        rgba(244, 166, 193, 0.3) 38px
+      );
+      line-height: 38px;
+      box-shadow: 0 12px 28px rgba(173, 102, 128, 0.14), inset 0 0 24px rgba(255, 224, 234, 0.35);
+    }
+
+    .eq-bar { width: 4px; border-radius: 999px; background: #ff6b98; height: 8px; }
+    .playing .eq-bar:nth-child(1) { animation: eqBar 0.7s ease-in-out infinite; }
+    .playing .eq-bar:nth-child(2) { animation: eqBar 0.5s ease-in-out 0.15s infinite; }
+    .playing .eq-bar:nth-child(3) { animation: eqBar 0.8s ease-in-out 0.3s infinite; }
+    .playing .eq-bar:nth-child(4) { animation: eqBar 0.6s ease-in-out 0.1s infinite; }
+
+    .scratch-wrap { position: relative; user-select: none; -webkit-user-select: none; touch-action: none; }
+    .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 1rem; cursor: grab; z-index: 10; touch-action: none; transition: opacity 0.45s ease; }
+    .scratch-canvas:active { cursor: grabbing; }
+
+    .confetti-piece {
+      position: fixed;
+      top: -10px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall 2.8s linear forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-pink-950">
+
+  <!-- Background Decorations -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute top-16 right-[8%] text-2xl opacity-50 float-slow">🎀</div>
+    <div class="absolute top-[42%] left-[6%] text-2xl opacity-45 float-slow" style="animation-delay: 1.2s;">🌸</div>
+    <div class="absolute bottom-24 right-[12%] text-2xl opacity-45 float-slow" style="animation-delay: 2s;">✨</div>
+    <div class="absolute top-[22%] left-[15%] w-40 h-40 rounded-full bg-pink-200/35 blur-3xl"></div>
+    <div class="absolute bottom-[15%] right-[10%] w-52 h-52 rounded-full bg-rose-200/35 blur-3xl"></div>
+  </div>
+
+  <!-- 1. LOCK SCREEN -->
+  <section id="lockScreen" class="relative z-10 min-h-[100dvh] flex items-center justify-center px-4 py-10">
+    <div class="glass-card rounded-3xl p-6 sm:p-9 max-w-md w-full text-center relative pop-in">
+      <div class="mx-auto -mt-12 sm:-mt-14 mb-3 w-20 h-14 flex items-center justify-center">
+        <svg viewBox="0 0 100 64" class="w-20 h-14 drop-shadow-sm">
+          <path d="M50 32 C32 8, 6 10, 10 32 C14 52, 34 48, 50 32 Z" fill="#ff9ebb" stroke="#e86f94" stroke-width="2"/>
+          <path d="M50 32 C68 8, 94 10, 90 32 C86 52, 66 48, 50 32 Z" fill="#ff9ebb" stroke="#e86f94" stroke-width="2"/>
+          <path d="M46 36 L34 60 L44 54 L49 38 Z" fill="#ffb3c9" stroke="#e86f94" stroke-width="1.5"/>
+          <path d="M54 36 L66 60 L56 54 L51 38 Z" fill="#ffb3c9" stroke="#e86f94" stroke-width="1.5"/>
+          <circle cx="50" cy="32" r="8" fill="#ff7aa2" stroke="#e86f94" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-pink-50 border-2 border-pink-200 flex items-center justify-center text-4xl shadow-inner">
+        🐰
+      </div>
+      <span id="lockBadge" class="inline-block px-3 py-1 rounded-full bg-pink-100/90 text-pink-700 text-xs font-semibold mb-3" dir="ltr"></span>
+      <h1 id="lockTitle" class="text-2xl sm:text-3xl font-bold text-[#4d2c3d] leading-snug mb-2"></h1>
+      <p id="lockSubtitle" class="text-sm text-[#7e586a] mb-6 leading-relaxed"></p>
+
+      <div class="space-y-3">
+        <input id="passInput" type="text" inputmode="numeric" autocomplete="off" dir="ltr" class="w-full text-center tracking-widest text-base font-semibold px-4 py-3.5 rounded-2xl bg-white/90 border-2 border-pink-200 focus:border-pink-400 focus:outline-none text-[#4d2c3d] placeholder:text-pink-300 placeholder:tracking-normal placeholder:font-normal" />
+        <p id="passError" class="hidden text-xs text-rose-600 font-medium"></p>
+        <button id="lockBtn" class="soft-pill w-full py-3.5 rounded-2xl font-bold text-base min-h-[48px]"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main id="mainSite" class="hidden relative z-10 max-w-xl mx-auto px-4 py-7 space-y-9 pb-20">
+
+    <!-- 2. HERO + MUSIC -->
+    <section class="glass-card rounded-3xl p-5 sm:p-8 text-center pop-in">
+      <div class="flex justify-center mb-4">
+        <div id="heroAvatarWrap" class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1.5 bg-gradient-to-tr from-pink-300 via-rose-200 to-pink-400 shadow-md"></div>
+      </div>
+      <p id="heroEyebrow" class="font-en text-sm tracking-widest uppercase text-pink-500 font-semibold mb-1" dir="ltr"></p>
+      <h2 id="heroTitle" class="text-2xl sm:text-4xl font-extrabold text-[#4d2c3d] mb-3"></h2>
+      <p id="heroMessage" class="text-sm sm:text-base text-[#6d495b] leading-loose mb-6"></p>
+
+      <!-- Custom Pink Audio Player -->
+      <div class="rounded-2xl bg-pink-50/90 border border-pink-200 p-4 space-y-3 text-right">
+        <div class="flex items-center justify-between gap-2">
+          <span id="songsLabel" class="text-xs font-bold text-pink-700"></span>
+          <div id="eqBars" class="flex items-end gap-1 h-5 px-1">
+            <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+          </div>
+        </div>
+
+        <div id="songButtons" class="grid grid-cols-2 gap-2"></div>
+
+        <div class="bg-white/90 rounded-xl border border-pink-200/80 p-3 flex items-center gap-3">
+          <button id="audioToggleBtn" type="button" class="w-11 h-11 shrink-0 rounded-full soft-pill flex items-center justify-center text-base font-bold" aria-label="تشغيل أو إيقاف">
+            ▶
+          </button>
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span id="nowPlayingText" class="font-bold text-[#4d2c3d] truncate"></span>
+              <span id="audioTime" class="text-[11px] font-mono text-pink-600 shrink-0" dir="ltr">00:00 / 00:00</span>
+            </div>
+            <input id="audioSeek" type="range" min="0" max="100" value="0" dir="ltr" class="w-full h-1.5 accent-pink-500 cursor-pointer rounded-lg" />
+          </div>
+        </div>
+        <audio id="bgAudio" preload="metadata"></audio>
+      </div>
+    </section>
+
+    <!-- 3. TIMELINE -->
+    <section class="space-y-4">
+      <div class="text-center space-y-1">
+        <span id="timelineEyebrow" class="font-en text-sm font-bold text-pink-500 tracking-wider uppercase" dir="ltr"></span>
+        <h3 id="timelineTitle" class="text-2xl font-extrabold text-[#4d2c3d]"></h3>
+      </div>
+      <div class="glass-card rounded-3xl p-4 sm:p-6">
+        <div id="timelineList" class="relative pr-5 sm:pr-6 border-r-2 border-pink-300/80 space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- 4. THE JAR -->
+    <section class="space-y-4">
+      <div class="text-center space-y-1">
+        <span id="jarEyebrow" class="font-en text-sm font-bold text-pink-500 tracking-wider uppercase" dir="ltr"></span>
+        <h3 id="jarTitle" class="text-2xl font-extrabold text-[#4d2c3d]"></h3>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5 sm:p-6 text-center space-y-5">
+        <div class="flex justify-center">
+          <svg viewBox="0 0 140 160" class="w-28 h-32 sm:w-32 sm:h-36 drop-shadow-sm cursor-pointer transition-transform hover:scale-105 active:scale-95" onclick="openJarLetter()">
+            <rect x="38" y="10" width="64" height="16" rx="6" fill="#ff8fab" stroke="#e86f94" stroke-width="2.5"/>
+            <rect x="44" y="26" width="52" height="8" rx="3" fill="#ffc2d4" stroke="#e86f94" stroke-width="2"/>
+            <path d="M40 32 Q70 38 100 32" fill="none" stroke="#ff5c8a" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="70" cy="35" r="5" fill="#ff5c8a"/>
+            <rect x="26" y="34" width="88" height="114" rx="22" fill="rgba(255,255,255,0.78)" stroke="#f49ab5" stroke-width="3"/>
+            <path d="M38 50 L38 130" stroke="rgba(255,255,255,0.95)" stroke-width="4" stroke-linecap="round"/>
+            <g transform="rotate(-12 70 105)">
+              <rect x="44" y="88" width="52" height="28" rx="6" fill="#fff5f8" stroke="#ff9ebb" stroke-width="2"/>
+              <path d="M44 92 L70 106 L96 92" fill="none" stroke="#ff8fab" stroke-width="2"/>
+              <circle cx="70" cy="105" r="4.5" fill="#ff5c8a"/>
+            </g>
+            <text x="70" y="68" text-anchor="middle" font-size="16">🐰✨</text>
+          </svg>
+        </div>
+
+        <p id="jarPrompt" class="text-sm sm:text-base font-bold text-[#4d2c3d] leading-relaxed px-1"></p>
+        <button id="openJarBtn" onclick="openJarLetter()" class="soft-pill px-7 py-3.5 rounded-full font-bold text-sm min-h-[46px]"></button>
+
+        <div id="jarLetterWrapper" class="hidden pt-2">
+          <div class="handwritten-paper rounded-2xl border border-pink-200 p-5 sm:p-8 text-right relative paper-unfold">
+            <div class="flex items-center justify-between border-b border-pink-200/70 pb-2 mb-4 font-sans">
+              <span id="jarLetterHeader" class="text-xs font-bold text-pink-500"></span>
+              <span class="text-sm">💌</span>
+            </div>
+            <p id="handwrittenOutput" class="text-lg sm:text-[21px] text-[#4d2c3d] whitespace-pre-line min-h-[140px] pt-0.5"></p>
+            <div id="jarActionsRow" class="mt-5 pt-2 flex justify-end items-center font-sans">
+              <button id="showFullBtn" onclick="showFullLetterNow()" class="text-xs text-pink-600 underline font-semibold py-1 px-2">
+                إظهار الرسالة كاملة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SCRATCH CARDS -->
+    <section class="space-y-4">
+      <div class="text-center space-y-1">
+        <span id="scratchEyebrow" class="font-en text-sm font-bold text-pink-500 tracking-wider uppercase" dir="ltr"></span>
+        <h3 id="scratchTitle" class="text-2xl font-extrabold text-[#4d2c3d]"></h3>
+        <p id="scratchHint" class="text-xs text-[#876174]"></p>
+      </div>
+      <div id="scratchGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 6. CLOSING SKY -->
+    <section class="space-y-4">
+      <div class="relative overflow-hidden rounded-3xl p-6 sm:p-9 text-center border border-pink-200/90 shadow-lg"
+           style="background: linear-gradient(175deg, #ffd6e6 0%, #ffeef4 50%, #fff8fb 100%);">
+        <span class="absolute top-5 right-7 text-lg twinkle">✨</span>
+        <span class="absolute top-8 left-9 text-sm twinkle" style="animation-delay: 0.7s;">🌟</span>
+        <span class="absolute bottom-6 right-10 text-sm twinkle" style="animation-delay: 1.4s;">☁️</span>
+        <span class="absolute bottom-7 left-7 text-lg twinkle" style="animation-delay: 1.1s;">🌙</span>
+        <div class="relative z-10 max-w-md mx-auto space-y-4">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/80 shadow-sm text-2xl border border-pink-100">☁️💗</div>
+          <p id="skyEyebrow" class="font-en text-sm font-bold tracking-widest uppercase text-pink-600" dir="ltr"></p>
+          <p id="skyMessage" class="text-base sm:text-lg font-bold text-[#4d2c3d] leading-loose"></p>
+          <div class="pt-2">
+            <span id="skyBadge" class="inline-block px-4 py-1.5 rounded-full bg-white/85 text-xs font-bold text-pink-700 border border-pink-200"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center pt-2 space-y-1">
+      <p id="footerAr" class="text-sm font-bold text-[#4d2c3d]"></p>
+      <p id="footerEn" class="font-en text-sm text-[#9c7688]" dir="ltr"></p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    const cfg = window.SITE_CONFIG;
+
+    // 1. Lock Screen
+    document.getElementById('lockBadge').textContent = cfg.passcode.badge;
+    document.getElementById('lockTitle').textContent = cfg.passcode.title;
+    document.getElementById('lockSubtitle').textContent = cfg.passcode.subtitle;
+    document.getElementById('passInput').placeholder = cfg.passcode.placeholder;
+    document.getElementById('passError').textContent = cfg.passcode.errorText;
+    document.getElementById('lockBtn').textContent = cfg.passcode.buttonText;
+
+    function normalizeDigits(str) {
+      return str.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+
+    function checkPasscode() {
+      const val = normalizeDigits(document.getElementById('passInput').value.trim());
+      const err = document.getElementById('passError');
+      if (cfg.passcode.acceptedCodes.includes(val)) {
+        err.classList.add('hidden');
+        document.getElementById('lockScreen').classList.add('hidden');
+        document.getElementById('mainSite').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        setTimeout(initScratchCards, 80);
+        launchConfetti();
+        playCurrentAudio();
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+    document.getElementById('lockBtn').addEventListener('click', checkPasscode);
+    document.getElementById('passInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkPasscode();
+    });
+
+    // 2. Hero & Songs
+    const avatarWrap = document.getElementById('heroAvatarWrap');
+    if (cfg.hero.photoUrl) {
+      const img = document.createElement('img');
+      img.src = cfg.hero.photoUrl;
+      img.alt = cfg.hero.nameEnglish;
+      img.className = 'w-full h-full rounded-full object-cover border-2 border-white';
+      avatarWrap.appendChild(img);
+    } else {
+      const inner = document.createElement('div');
+      inner.className = 'w-full h-full rounded-full bg-gradient-to-b from-pink-50 to-pink-100 flex flex-col items-center justify-center border-2 border-white';
+      const eSpan = document.createElement('span');
+      eSpan.className = 'text-2xl sm:text-3xl leading-none';
+      eSpan.textContent = '🐰🎀';
+      const nSpan = document.createElement('span');
+      nSpan.className = 'text-xs font-bold text-pink-700 mt-1 tracking-wide';
+      nSpan.dir = 'ltr';
+      nSpan.textContent = cfg.hero.nameEnglish;
+      inner.appendChild(eSpan);
+      inner.appendChild(nSpan);
+      avatarWrap.appendChild(inner);
+    }
+    const cakeBadge = document.createElement('span');
+    cakeBadge.className = 'absolute -bottom-1 -right-1 bg-white rounded-full px-2 py-0.5 text-xs shadow border border-pink-100';
+    cakeBadge.textContent = '🎂';
+    avatarWrap.appendChild(cakeBadge);
+
+    document.getElementById('heroEyebrow').textContent = cfg.hero.eyebrow;
+    document.getElementById('heroTitle').textContent = cfg.hero.title;
+    document.getElementById('heroMessage').textContent = cfg.hero.message;
+    document.getElementById('songsLabel').textContent = cfg.hero.songsLabel;
+
+    const bgAudio = document.getElementById('bgAudio');
+    const audioToggleBtn = document.getElementById('audioToggleBtn');
+    const audioSeek = document.getElementById('audioSeek');
+    const audioTimeEl = document.getElementById('audioTime');
+    const eqBarsEl = document.getElementById('eqBars');
+    let currentSongIdx = 0;
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updatePlayerUI() {
+      const playing = !bgAudio.paused;
+      audioToggleBtn.textContent = playing ? '❚❚' : '▶';
+      if (playing) eqBarsEl.classList.add('playing');
+      else eqBarsEl.classList.remove('playing');
+    }
+
+    function playCurrentAudio() {
+      bgAudio.play().then(updatePlayerUI).catch(updatePlayerUI);
+    }
+
+    const songBtns = document.getElementById('songButtons');
+    cfg.hero.songs.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.id = 'songBtn' + i;
+      b.type = 'button';
+      b.textContent = '🎶 ' + s.title;
+      b.onclick = () => selectSong(i, true);
+      songBtns.appendChild(b);
+    });
+
+    function selectSong(idx, autoPlay = false) {
+      currentSongIdx = idx;
+      const s = cfg.hero.songs[idx];
+      bgAudio.src = s.audioSrc;
+      audioSeek.value = 0;
+      audioTimeEl.textContent = '00:00 / 00:00';
+      document.getElementById('nowPlayingText').textContent = s.title;
+      cfg.hero.songs.forEach((_, i) => {
+        document.getElementById('songBtn' + i).className = i === idx
+          ? 'px-3 py-3 rounded-xl text-xs font-bold border transition bg-pink-400 text-white border-pink-400 shadow-sm min-h-[44px]'
+          : 'px-3 py-3 rounded-xl text-xs font-bold border transition bg-white text-[#4d2c3d] border-pink-200 hover:bg-pink-100 min-h-[44px]';
+      });
+      if (autoPlay) playCurrentAudio();
+      else updatePlayerUI();
+    }
+
+    audioToggleBtn.addEventListener('click', () => {
+      if (bgAudio.paused) playCurrentAudio();
+      else { bgAudio.pause(); updatePlayerUI(); }
+    });
+
+    bgAudio.addEventListener('loadedmetadata', () => {
+      audioTimeEl.textContent = `${fmtTime(bgAudio.currentTime)} / ${fmtTime(bgAudio.duration)}`;
+    });
+    bgAudio.addEventListener('timeupdate', () => {
+      if (bgAudio.duration) {
+        audioSeek.value = Math.floor((bgAudio.currentTime / bgAudio.duration) * 100);
+        audioTimeEl.textContent = `${fmtTime(bgAudio.currentTime)} / ${fmtTime(bgAudio.duration)}`;
+      }
+    });
+    bgAudio.addEventListener('play', updatePlayerUI);
+    bgAudio.addEventListener('pause', updatePlayerUI);
+    bgAudio.addEventListener('ended', () => {
+      const nextIdx = (currentSongIdx + 1) % cfg.hero.songs.length;
+      selectSong(nextIdx, true);
+    });
+    audioSeek.addEventListener('input', () => {
+      if (bgAudio.duration) {
+        bgAudio.currentTime = (audioSeek.value / 100) * bgAudio.duration;
+      }
+    });
+
+    selectSong(0, false);
+
+    // 3. Timeline
+    document.getElementById('timelineEyebrow').textContent = cfg.timeline.eyebrow;
+    document.getElementById('timelineTitle').textContent = cfg.timeline.title;
+    const tList = document.getElementById('timelineList');
+    cfg.timeline.items.forEach((item) => {
+      const div = document.createElement('div');
+      div.className = 'relative';
+
+      const dot = document.createElement('span');
+      dot.className = 'absolute -right-[29px] sm:-right-[33px] top-1.5 w-4 h-4 rounded-full bg-pink-400 border-2 border-white shadow';
+      div.appendChild(dot);
+
+      const card = document.createElement('div');
+      card.className = 'bg-white/85 rounded-2xl p-4 border border-pink-100';
+
+      const topRow = document.createElement('div');
+      topRow.className = 'flex flex-wrap items-center justify-between gap-2 mb-1.5';
+      const badge = document.createElement('span');
+      badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700';
+      badge.textContent = item.badge;
+      topRow.appendChild(badge);
+      if (item.date) {
+        const dt = document.createElement('span');
+        dt.className = 'text-xs text-[#9c7688]';
+        dt.textContent = item.date;
+        topRow.appendChild(dt);
+      }
+
+      const h4 = document.createElement('h4');
+      h4.className = 'font-bold text-base text-[#4d2c3d] mb-1';
+      h4.textContent = item.title;
+
+      const p = document.createElement('p');
+      p.className = 'text-sm text-[#6d495b] leading-relaxed';
+      p.textContent = item.description;
+
+      card.appendChild(topRow);
+      card.appendChild(h4);
+      card.appendChild(p);
+      div.appendChild(card);
+      tList.appendChild(div);
+    });
+
+    // 4. Jar & Handwritten Letter
+    document.getElementById('jarEyebrow').textContent = cfg.jar.eyebrow;
+    document.getElementById('jarTitle').textContent = cfg.jar.title;
+    document.getElementById('jarPrompt').textContent = `"${cfg.jar.promptSentence}"`;
+    document.getElementById('openJarBtn').textContent = cfg.jar.buttonText;
+    document.getElementById('jarLetterHeader').textContent = cfg.jar.letterHeader;
+
+    let typingTimer = null;
+    function openJarLetter() {
+      const wrap = document.getElementById('jarLetterWrapper');
+      wrap.classList.remove('hidden');
+      const card = wrap.firstElementChild;
+      card.classList.remove('paper-unfold');
+      void card.offsetWidth;
+      card.classList.add('paper-unfold');
+      document.getElementById('openJarBtn').textContent = 'الرسالة اتفتحت 💌';
+      document.getElementById('showFullBtn').classList.remove('hidden');
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      if (typingTimer) clearInterval(typingTimer);
+      const out = document.getElementById('handwrittenOutput');
+      out.textContent = '';
+      let i = 0;
+      const txt = cfg.jar.handwrittenLetter;
+      typingTimer = setInterval(() => {
+        out.textContent += txt.charAt(i);
+        i++;
+        if (i >= txt.length) {
+          clearInterval(typingTimer);
+          typingTimer = null;
+          document.getElementById('showFullBtn').classList.add('hidden');
+        }
+      }, 18);
+    }
+
+    function showFullLetterNow() {
+      if (typingTimer) {
+        clearInterval(typingTimer);
+        typingTimer = null;
+      }
+      document.getElementById('handwrittenOutput').textContent = cfg.jar.handwrittenLetter;
+      document.getElementById('showFullBtn').classList.add('hidden');
+    }
+
+    // 5. Scratch Cards
+    document.getElementById('scratchEyebrow').textContent = cfg.scratchCards.eyebrow;
+    document.getElementById('scratchTitle').textContent = cfg.scratchCards.title;
+    document.getElementById('scratchHint').textContent = cfg.scratchCards.hint;
+    const sGrid = document.getElementById('scratchGrid');
+    cfg.scratchCards.cards.forEach((c) => {
+      const outer = document.createElement('div');
+      outer.className = 'glass-card rounded-2xl p-3.5 text-center';
+      const wrap = document.createElement('div');
+      wrap.className = 'scratch-wrap min-h-[180px] rounded-2xl bg-gradient-to-br from-pink-50 to-white border border-pink-200 flex flex-col items-center justify-center p-4 overflow-hidden';
+
+      const ic = document.createElement('span');
+      ic.className = 'text-2xl mb-2';
+      ic.textContent = c.icon;
+
+      const txt = document.createElement('p');
+      txt.className = 'text-sm font-bold text-[#4d2c3d] leading-relaxed';
+      txt.textContent = c.text;
+
+      const cv = document.createElement('canvas');
+      cv.className = 'scratch-canvas';
+      cv.dataset.label = c.coverLabel;
+
+      wrap.appendChild(ic);
+      wrap.appendChild(txt);
+      wrap.appendChild(cv);
+      outer.appendChild(wrap);
+      sGrid.appendChild(outer);
+    });
+
+    function initScratchCards() {
+      document.querySelectorAll('.scratch-canvas').forEach((canvas) => {
+        if (canvas.dataset.revealed === '1') return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width || 240;
+        canvas.height = rect.height || 180;
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, '#ff9ebb');
+        grad.addColorStop(0.5, '#ffb3c6');
+        grad.addColorStop(1, '#ff8fab');
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'rgba(255,255,255,0.48)';
+        for (let i = 0; i < 28; i++) {
+          ctx.beginPath();
+          ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, Math.random() * 2 + 1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 15px Tajawal, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(canvas.dataset.label || 'خربشي هنا', canvas.width / 2, canvas.height / 2);
+
+        let drawing = false;
+        let moves = 0;
+        const scratch = (x, y) => {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, 24, 0, Math.PI * 2);
+          ctx.fill();
+          moves++;
+          if (moves % 10 === 0 && canvas.dataset.revealed !== '1') {
+            checkReveal(canvas, ctx);
+          }
+        };
+        const getPos = (e) => {
+          const r = canvas.getBoundingClientRect();
+          const cx = e.touches ? e.touches[0].clientX : e.clientX;
+          const cy = e.touches ? e.touches[0].clientY : e.clientY;
+          return { x: cx - r.left, y: cy - r.top };
+        };
+        canvas.addEventListener('mousedown', (e) => { drawing = true; const p = getPos(e); scratch(p.x, p.y); });
+        canvas.addEventListener('mousemove', (e) => { if (!drawing) return; const p = getPos(e); scratch(p.x, p.y); });
+        window.addEventListener('mouseup', () => { drawing = false; });
+
+        canvas.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          drawing = true;
+          const p = getPos(e);
+          scratch(p.x, p.y);
+        }, { passive: false });
+        canvas.addEventListener('touchmove', (e) => {
+          if (!drawing) return;
+          e.preventDefault();
+          const p = getPos(e);
+          scratch(p.x, p.y);
+        }, { passive: false });
+        canvas.addEventListener('touchend', () => { drawing = false; });
+      });
+    }
+
+    function checkReveal(canvas, ctx) {
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let cleared = 0;
+      const step = 16; // sample every 4th pixel for speed on mobile
+      const total = Math.floor(data.length / (4 * step));
+      for (let i = 3; i < data.length; i += 4 * step) {
+        if (data[i] < 128) cleared++;
+      }
+      if (cleared / total > 0.52) {
+        canvas.dataset.revealed = '1';
+        canvas.style.opacity = '0';
+        canvas.style.pointerEvents = 'none';
+        launchConfetti();
+      }
+    }
+
+    // 6. Closing Sky & Footer
+    document.getElementById('skyEyebrow').textContent = cfg.closingSky.eyebrow;
+    document.getElementById('skyMessage').textContent = `"${cfg.closingSky.message}"`;
+    document.getElementById('skyBadge').textContent = cfg.closingSky.badge;
+    document.getElementById('footerAr').textContent = cfg.footer.ar;
+    document.getElementById('footerEn').textContent = cfg.footer.en;
+
+    function launchConfetti() {
+      const icons = ['💗', '🎀', '🌸', '✨', '🤍'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (Math.random() * 10 + 14) + 'px';
+        el.style.animationDuration = (Math.random() * 1.4 + 1.8) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+    }
+  </script>
+</body>
+</html>
